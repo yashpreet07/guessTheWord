@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+{% block content %}
+<section class="game">
+  <div class="game-header">
+    <h2>Game #{{ game.id }}</h2>
+    <div class="muted">Target word is one of 20 seeded 5-letter words.</div>
+  </div>
+  <div id="board" class="board"></div>
+  <div class="controls">
+    <input class="input" id="guessInput" maxlength="5" placeholder="ENTER 5 UPPERCASE" />
+    <button class="btn" id="submitGuess">Submit Guess</button>
+  </div>
+  <p class="hint">Green: right letter & position · Orange: right letter wrong position · Grey: not in word</p>
+</section>
+<script>
+  const GAME_ID = {{ game.id }};
+  const PAST_GUESSES = [
+    {% for g in game.guesses %}
+      { word: '{{ g.guess_word }}', result: '{{ g.result }}' },
+    {% endfor %}
+  ];
+</script>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'layout.html' %}
+{% block content %}
+<section class="actions">
+  <h2>Welcome, {{ user.username }}</h2>
+  <div>
+    <button class="btn" onclick="location.href='/start_game'">Start New Game</button>
+    {% if user.is_admin %}
+      <button class="btn btn-ghost" onclick="location.href='/admin'">Admin</button>
+    {% endif %}
+  </div>
+  <h3>Recent games</h3>
+  <ul class="list">
+    {% for g in recent %}
+      <li class="list-item">
+        <a href="/game/{{ g.id }}">Game #{{ g.id }}</a>
+        <span class="tag {{ 'green' if g.won else 'grey' if g.finished else 'orange' }}">{{ 'WON' if g.won else 'LOST' if g.finished else 'INCOMPLETE' }}</span>
+        <span class="muted">{{ g.date }}</span>
+      </li>
+    {% else %}
+      <li class="muted">No games yet. Start your first one!</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

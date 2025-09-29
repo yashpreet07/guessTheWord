@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+{% block content %}
+<section class="grid-2">
+  <div class="card">
+    <h2>Daily report</h2>
+    <form class="form" id="dayReportForm">
+      <label>Date
+        <input class="input" id="rdate" placeholder="YYYY-MM-DD" />
+      </label>
+      <button class="btn" type="submit">Fetch</button>
+    </form>
+    <pre class="pre" id="dayReport"></pre>
+  </div>
+
+  <div class="card">
+    <h2>User report</h2>
+    <form class="form" id="userReportForm">
+      <label>Username
+        <input class="input" id="ruser" placeholder="username" />
+      </label>
+      <button class="btn" type="submit">Fetch</button>
+    </form>
+    <pre class="pre" id="userReport"></pre>
+  </div>
+</section>
+{% endblock %}

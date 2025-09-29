@@ -1,0 +1,41 @@
+{% extends 'layout.html' %}
+{% block content %}
+  {% if not user %}
+  <section class="grid-2">
+    <div class="card">
+      <h2>Create account</h2>
+      <form class="form" action="/register" method="post">
+        <label>Username
+          <input class="input" name="username" placeholder="e.g. logicMage@123" />
+        </label>
+        <label>Password
+          <input class="input" name="password" placeholder="Password" type="password" />
+        </label>
+        <label class="check">
+          <input type="checkbox" name="is_admin"/> Register as admin
+        </label>
+        <button class="btn" type="submit">Register</button>
+      </form>
+      <p class="hint">Username must include ≥5 letters; password needs a letter, digit and one of $ % * @.</p>
+    </div>
+
+    <div class="card">
+      <h2>Login</h2>
+      <form class="form" action="/login" method="post">
+        <label>Username
+          <input class="input" name="username" placeholder="Username" />
+        </label>
+        <label>Password
+          <input class="input" name="password" placeholder="Password" type="password" />
+        </label>
+        <button class="btn" type="submit">Login</button>
+      </form>
+    </div>
+  </section>
+  {% else %}
+    <div class="card center">
+      <h2>Welcome, {{ user.username }}!</h2>
+      <button class="btn" onclick="location.href='/dashboard'">Go to dashboard</button>
+    </div>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,44 @@
+:root{--bg:#0f172a;--card:#111827;--muted:#94a3b8;--accent:#22c55e;--accent-2:#f59e0b;--border:#1f2937;--text:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:960px;margin:0 auto;padding:24px}
+
+/* Header */
+.app-header{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(15,23,42,.8);backdrop-filter:saturate(180%) blur(8px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between}
+.brand{color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.3px}
+.nav-links a{color:var(--text);margin-left:12px;text-decoration:none}
+
+/* Layout */
+.page{padding-top:24px;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px}
+.center{text-align:center}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.actions{display:flex;flex-direction:column;gap:12px}
+.list{list-style:none;padding:0;margin:0}
+.list-item{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:rgba(255,255,255,0.02)}
+.tag{padding:2px 8px;border-radius:999px;font-size:12px;color:#111}
+.tag.green{background:#6aaa64}
+.tag.orange{background:#c9b458}
+.tag.grey{background:#787c7e;color:#fff}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);font-size:12px;margin-top:8px}
+.pre{background:#0b1220;border:1px solid var(--border);padding:12px;border-radius:8px;max-height:260px;overflow:auto}
+
+/* Forms & Buttons */
+.form{display:flex;flex-direction:column;gap:10px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.input{background:#0b1220;border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:8px;outline:none}
+.input:focus{border-color:#2563eb}
+.check{display:flex;align-items:center;gap:8px}
+.btn{background:#2563eb;color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+.btn:hover{background:#1d4ed8}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+
+/* Game board */
+.board{margin:8px 0 14px}
+.tile{display:inline-block;width:48px;height:48px;line-height:48px;text-align:center;border:1px solid var(--border);margin:3px;font-weight:800;border-radius:8px;background:#0b1220}
+.green{background:#6aaa64;color:white}
+.orange{background:#c9b458;color:white}
+.grey{background:#363a3c;color:white}
+.controls{display:flex;gap:10px;align-items:center}
